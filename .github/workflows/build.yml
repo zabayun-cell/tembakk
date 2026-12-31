@@ -67,7 +67,11 @@ jobs:
 
           cp MainActivity.java app/src/main/java/com/lorongtembak/game/
           cp index.html app/src/main/assets/
-
+      - name: Pasang Logo Lorong Tembak
+        run: |
+          mkdir -p app/src/main/res/drawable
+          cp icon.png app/src/main/res/drawable/ic_launcher.png
+          python3 -c "import xml.etree.ElementTree as E; p='app/src/main/AndroidManifest.xml'; t=E.parse(p); t.find('application').set('{http://schemas.android.com/apk/res/android}icon','@drawable/ic_launcher'); t.write(p,encoding='utf-8',xml_declaration=True)"
       - name: Bikin APK
         run: gradle assembleDebug
 
